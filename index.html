@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>Inventory Management System</h1>
+                <p>Tracks and adds your products</p>
+            </div>
+        </div>
+
+        <!-- Two column layout -->
+        <div class="main-layout">
+            <!-- Left column - Form -->
+            <div class="form-card">
+                <h2>Product Form</h2>
+                <form id="productForm">
+                    <div class="field">
+                        <label>Product Name *</label>
+                        <input type="text" id="productName" placeholder="Enter product name">
+                    </div>
+                    <div class="field-row">
+                        <div class="field">
+                            <label>Price (PHP) *</label>
+                            <input type="number" id="productPrice" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="field">
+                            <label>Quantity *</label>
+                            <input type="number" id="productQuantity" step="1" placeholder="0">
+                        </div>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="submit" id="addButton" class="btn-primary">Add Product</button>
+                        <button type="button" id="updateButton" class="btn-secondary" disabled>Update</button>
+                        <button type="button" id="cancelButton" class="btn-text">Cancel</button>
+                    </div>
+                    <div id="formAlert" class="alert"></div>
+                </form>
+                <div class="note">
+                    <span>ⓘ</span> Validation: Required fields, numeric values, no duplicate names.
+                </div>
+            </div>
+
+            <!-- Right column - Data table -->
+            <div class="data-card">
+                <!-- Search and sort toolbar -->
+                <div class="toolbar">
+                    <div class="search-group">
+                        <input type="text" id="searchInput" placeholder="Search by product name...">
+                        <button id="searchButton" class="btn-outline" style="zoom: 120%;">&#x2315</button>
+                        <button id="resetButton" class="btn-outline">Reset</button>
+                    </div>
+                    <div class="sort-group">
+                        <label>Sort by:</label>
+                        <select id="sortSelect">
+                            <option value="name_asc">Name (A-Z)</option>
+                            <option value="name_desc">Name (Z-A)</option>
+                            <option value="price_asc">Price (Low-High)</option>
+                            <option value="price_desc">Price (High-Low)</option>
+                            <option value="qty_asc">Quantity (Low-High)</option>
+                            <option value="qty_desc">Quantity (High-Low)</option>
+                        </select>
+                        <button id="sortButton" class="btn-primary">Apply</button>
+                    </div>
+                </div>
+
+                <!-- Product table -->
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Product Name</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr class="empty">
+                                <td colspan="5">No products found. Add your first product.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Footer -->
+                <div class="footer">
+                    <span id="totalCount">Total items: 0</span>
+                    <button id="deleteAllButton" class="btn-danger">Delete All</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal Dialog -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalTitle">Confirm Action</h3>
+                <button class="modal-close" id="modalCloseBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">Are you sure you want to proceed?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="modalCancelBtn" class="modal-btn modal-btn-secondary">Cancel</button>
+                <button id="modalConfirmBtn" class="modal-btn modal-btn-danger">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
